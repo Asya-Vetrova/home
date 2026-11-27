@@ -2,33 +2,237 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asya Vetrova</title>
-    <style>
-        body {
-            background: #f5f2eb;
-            color: #222;
-            font-family: Georgia, serif;
-            max-width: 850px;
-            margin: 80px auto;
-            padding: 24px;
-        }
-        h1 {
-            font-size: 56px;
-            font-weight: normal;
-        }
-        p {
-            font-size: 20px;
-            line-height: 1.6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #161616;
+    font-family: Arial, sans-serif;
+}
+
+.mountains {
+    width: 100%;
+    height: clamp(130px, 22vw, 340px);
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+}
+
+.layout {
+    display: flex;
+    min-height: 80vh;
+}
+
+.waterfall {
+    width: 245px;
+    flex-shrink: 0;
+    position: relative;
+    padding: 55px 36px 100px 20px;
+}
+
+.water {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+nav button {
+    font-family: monospace;
+    font-size: 17px;
+    padding: 13px 8px;
+    border: 2px solid #0646a0;
+    background: #ffffff;
+    color: #093b80;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.15s;
+}
+
+nav button:hover {
+    background: #ffdc00;
+    transform: translateX(5px);
+}
+
+nav button.active {
+    background: #ffdc00;
+    color: #111111;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 45px;
+}
+
+h2 {
+    font-weight: normal;
+    font-size: 28px;
+}
+
+[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .waterfall {
+        width: 145px;
+        padding: 35px 15px 60px 8px;
+    }
+
+    nav button {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Asya Vetrova</h1>
-    <hr>
-    <p>Математика, искусство и исследования.</p>
-    <p>Сайт находится в процессе создания.</p>
+
+<img class="mountains" src="mountains.png"
+     alt="Сине-золотые горы">
+
+<div class="layout">
+
+<aside class="waterfall">
+
+<svg class="water"
+     viewBox="0 0 245 800"
+     preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <path fill="#092d92" d="
+        M0 0 H219 V90 H205 V190
+        H226 V310 H202 V420 H219
+        V540 H198 V650 H230 V800 H0 Z"/>
+
+    <path fill="#0755da" d="
+        M12 0 H180 V100 H165 V220
+        H188 V340 H155 V450 H175
+        V600 H160 V700 H199 V800 H12 Z"/>
+
+    <path fill="#008fec" d="
+        M27 0 H119 V130 H135 V240
+        H107 V380 H133 V490 H95
+        V630 H126 V800 H27 Z"/>
+
+    <path fill="#42c8ff" d="
+        M42 0 H63 V150 H76 V290
+        H52 V430 H73 V560 H45
+        V690 H65 V800 H42 Z"/>
+
+    <path fill="#83e1ff" d="
+        M145 0 H157 V180 H145 V340
+        H160 V510 H145 V680 H155 V800
+        H137 V510 H148 V340 H132 V180
+        H145 Z"/>
+
+    <path fill="#c2efff" d="
+        M80 0 H88 V120 H80 Z
+        M97 250 H105 V400 H97 Z
+        M25 440 H34 V570 H25 Z
+        M110 620 H119 V800 H110 Z"/>
+
+</svg>
+
+<nav aria-label="Меню сайта">
+    <button class="active" data-page="home">
+        Главная
+    </button>
+
+    <button data-page="math">
+        Математика
+    </button>
+
+    <button data-page="teaching">
+        Преподавание
+    </button>
+
+    <button data-page="art">
+        Искусство
+    </button>
+
+    <button data-page="texts">
+        Тексты
+    </button>
+
+    <button data-page="library">
+        Библиотека
+    </button>
+
+    <button data-page="about">
+        Обо мне
+    </button>
+</nav>
+
+</aside>
+
+<main>
+
+<section id="home"></section>
+
+<section id="math" hidden>
+    <h2>Математика</h2>
+</section>
+
+<section id="teaching" hidden>
+    <h2>Преподавание</h2>
+</section>
+
+<section id="art" hidden>
+    <h2>Искусство</h2>
+</section>
+
+<section id="texts" hidden>
+    <h2>Тексты</h2>
+</section>
+
+<section id="library" hidden>
+    <h2>Библиотека</h2>
+</section>
+
+<section id="about" hidden>
+    <h2>Обо мне</h2>
+</section>
+
+</main>
+</div>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll("main section");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        pages.forEach(page => {
+            page.hidden = page.id !== button.dataset.page;
+        });
+
+        buttons.forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+    });
+});
+</script>
+
 </body>
 </html>
-
