@@ -31,6 +31,25 @@ h2 {font-weight:normal;font-size:28px;overflow-wrap:anywhere;}
 @media(prefers-reduced-motion:reduce){nav button{transition:none;}}
 body {position:relative;} .mountain-header {z-index:auto;} .mountains {z-index:3;position:absolute;pointer-events:none;} .layout {z-index:auto;} .waterfall {z-index:1;} .clouds {z-index:0;} .mountain-header {overflow:visible;}
 
+
+.account-bar {display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:30px;font-size:14px;}
+main {max-width:1050px;position:relative;z-index:2;}
+main button {border:0;background:none;color:#1046a4;text-decoration:underline;cursor:pointer;font:inherit;padding:5px 0;}
+main button:disabled {opacity:.5;cursor:wait;} main button:focus-visible {outline:2px solid #1246bb;}
+.account-panel {max-width:420px;margin:0 0 34px auto;border-top:1px solid #8eb9ee;padding:16px 0;}
+.form {display:grid;gap:10px;max-width:480px;}
+.form label {display:grid;gap:5px;font-size:14px;}
+.form input,.form textarea {width:100%;min-width:0;border:1px solid #9caec8;background:white;padding:9px;font:inherit;color:#161616;border-radius:0;}
+.form textarea {min-height:100px;resize:vertical;} .form button {justify-self:start;}
+.status {font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:#153b7d;}
+.status.error {color:#9d271d;}
+.post {border-bottom:1px solid #b7cae4;padding:18px 0;}
+.post h3 {font-size:21px;font-weight:normal;margin:0 0 8px;overflow-wrap:anywhere;}
+.post a {color:#1046a4;} .date {font-size:12px;color:#5c6472;}
+.post-body,.comment-body {white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;}
+.comment {border-left:2px solid #a4cbff;padding:8px 0 8px 12px;margin:12px 0;}
+.comment-actions {display:flex;flex-wrap:wrap;gap:14px;font-size:13px;}
+@media(max-width:600px){.account-bar{justify-content:flex-start;gap:8px;}.account-panel{margin-left:0;} .comment{padding-left:6px;} }
 </style>
 </head>
 <body>
@@ -49,38 +68,135 @@ body {position:relative;} .mountain-header {z-index:auto;} .mountains {z-index:3
 <g fill="#c6efff"><path d="M17 21H24V58H17Z M38 127H43V152H38Z M23 238H30V271H23Z M36 387H42V417H36Z M21 536H27V565H21Z M32 657H38V684H32Z M73 66H78V94H73Z M91 324H97V343H91Z M84 587H89V617H84Z"/></g>
 <g fill="#092c84"><path d="M114 104L122 125 115 155 111 150Z M118 254L128 269 118 298 114 291Z M119 414L128 432 120 463 116 453Z M119 563L127 579 115 607 112 600Z"/></g>
 </svg>
-<nav aria-label="Меню сайта" hidden>
+<nav aria-label="Меню сайта">
 <button type="button" data-page="home" class="active" aria-pressed="true">Главная</button>
-<button type="button" data-page="math" aria-pressed="false">Математика</button>
-<button type="button" data-page="teaching" aria-pressed="false">Преподавание</button>
-<button type="button" data-page="art" aria-pressed="false">Искусство</button>
-<button type="button" data-page="texts" aria-pressed="false">Тексты</button>
-<button type="button" data-page="library" aria-pressed="false">Библиотека</button>
-<button type="button" data-page="about" aria-pressed="false">Обо мне</button>
+<button type="button" data-page="blog" aria-pressed="false">Блог</button>
+<button type="button" data-page="projects" aria-pressed="false">Проекты</button>
+<button type="button" data-page="video" aria-pressed="false">Видеоарт</button>
+<button type="button" data-page="seminars" aria-pressed="false">Семинары</button>
 </nav>
 </aside>
 <main>
+<div class="account-bar"><span id="account-label"></span><button id="account-open" type="button">Войти / Регистрация</button><button id="logout" type="button" hidden>Выйти</button></div>
+<div id="account-panel" class="account-panel" hidden>
+<div id="auth-choices"><button type="button" data-mode="login">Вход</button> · <button type="button" data-mode="signup">Регистрация</button> · <button type="button" data-mode="reset">Забыли пароль?</button></div>
+<form id="auth-form" class="form">
+<h2 id="auth-title">Вход</h2>
+<label id="email-row">Электронная почта<input id="email" type="email" autocomplete="email" required></label>
+<label id="password-row">Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+<button id="auth-submit" type="submit">Войти</button>
+</form>
+<form id="profile-form" class="form" hidden>
+<h2>Профиль</h2><label>Публичное имя<input id="display-name" maxlength="60" required autocomplete="nickname"></label>
+<button type="submit">Сохранить имя</button>
+</form>
+<p id="auth-status" class="status" role="status" aria-live="polite"></p>
+</div>
 <section id="home"></section>
-<section id="math" hidden><h2 hidden>Математика</h2></section>
-<section id="teaching" hidden><h2 hidden>Преподавание</h2></section>
-<section id="art" hidden><h2 hidden>Искусство</h2></section>
-<section id="texts" hidden><h2 hidden>Тексты</h2></section>
-<section id="library" hidden><h2 hidden>Библиотека</h2></section>
-<section id="about" hidden><h2 hidden>Обо мне</h2></section>
+<section id="blog" hidden><h2>Блог</h2><p id="blog-status" class="status" role="status"></p><div id="post-list"></div><article id="post-view" hidden><button id="back-posts" type="button">← Все записи</button><h2 id="post-title"></h2><p id="post-date" class="date"></p><div id="post-content" class="post-body"></div><h2>Комментарии</h2><div id="comment-list"></div><p id="comment-status" class="status" role="status"></p><p id="comment-hint"></p><form id="comment-form" class="form" hidden><span id="reply-label" hidden></span><button id="cancel-reply" type="button" hidden>Отменить ответ</button><label>Комментарий<textarea id="comment-text" maxlength="5000" required></textarea></label><button type="submit">Опубликовать</button></form></article></section>
+<section id="projects" hidden><h2>Проекты</h2></section>
+<section id="video" hidden><h2>Видеоарт</h2></section>
+<section id="seminars" hidden><h2>Семинары</h2></section>
 </main>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const buttons = document.querySelectorAll('nav button');
-const pages = document.querySelectorAll('main section');
-buttons.forEach(button => {
-    button.addEventListener('click', () => {
-        pages.forEach(page => { page.hidden = page.id !== button.dataset.page; });
-        buttons.forEach(item => {
-            item.classList.toggle('active', item === button);
-            item.setAttribute('aria-pressed', String(item === button));
-        });
-    });
-});
+'use strict';
+const $ = id => document.getElementById(id);
+const site = 'https://asya-vetrova.github.io/home/';
+const recoveryLink = /(?:^|[&#])type=(recovery|invite)(?:&|$)/.test(location.hash);
+let db, user = null, profile = null, mode = 'login', currentPost = null, replyTo = null, recovering = recoveryLink;
+let authVersion = 0, blogVersion = 0, commentVersion = 0;
+const buttons = [...document.querySelectorAll('nav button')];
+const pages = [...document.querySelectorAll('main > section')];
+function note(id, text='', error=false){ $(id).textContent=text; $(id).classList.toggle('error',error); }
+function check(result){ if(result.error) throw result.error; return result.data; }
+function fail(id,e){note(id,e?.message || 'Не удалось выполнить запрос.',true);}
+function make(tag,text,cls){ const e=document.createElement(tag); if(text!==undefined)e.textContent=text; if(cls)e.className=cls; return e; }
+function date(value){return new Date(value).toLocaleDateString('ru-RU');}
+function showPanel(){ $('account-panel').hidden=false; }
+function showMode(next){
+ mode=next; showPanel(); $('profile-form').hidden=true; $('auth-form').hidden=false;
+ $('auth-choices').hidden=next==='recover'; $('email-row').hidden=next==='recover'; $('email').required=next!=='recover';
+ $('password-row').hidden=next==='reset'; $('password').required=next!=='reset'; $('password').value='';
+ $('password').minLength=next==='login'?1:8; $('password').autocomplete=next==='login'?'current-password':'new-password';
+ const words={login:['Вход','Войти'],signup:['Регистрация','Зарегистрироваться'],reset:['Восстановление пароля','Отправить письмо'],recover:['Новый пароль','Сохранить пароль']};
+ $('auth-title').textContent=words[next][0]; $('auth-submit').textContent=words[next][1]; note('auth-status');
+}
+function profileView(){showPanel();$('auth-form').hidden=true;$('auth-choices').hidden=true;$('profile-form').hidden=false;$('display-name').value=profile?.display_name||'';}
+function accountUI(){
+ $('account-label').textContent=profile?.display_name || (user?'Вы вошли':'');
+ $('account-open').textContent=user?'Профиль':'Войти / Регистрация'; $('logout').hidden=!user;
+ if(currentPost) commentForm();
+}
+async function syncAuth(session,event){
+ const version=++authVersion; const previous=user?.id; user=session?.user||null;
+ if(event==='PASSWORD_RECOVERY')recovering=true;
+ if(!user){profile=null;accountUI();return;}
+ if(recovering){showMode('recover');accountUI();return;}
+ if(previous!==user.id)profile=null;
+ try { const result=await db.from('profiles').select('id,display_name').eq('id',user.id).maybeSingle(); if(version!==authVersion)return; profile=check(result); accountUI(); if(!profile||previous!==user.id)profileView(); }
+ catch(e){if(version===authVersion){showPanel();fail('auth-status',e);}}
+}
+$('account-open').onclick=()=>{if(!$('account-panel').hidden){$('account-panel').hidden=true;return;} if(recovering)showMode('recover');else if(user)profileView();else showMode('login');};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showMode(b.dataset.mode));
+$('auth-form').onsubmit=async e=>{
+ e.preventDefault();const submit=$('auth-submit');submit.disabled=true;note('auth-status');
+ try{
+  if(!db)throw Error('Подключение к Supabase недоступно.');
+  const email=$('email').value.trim(),password=$('password').value;
+  if(mode==='signup'){const result=check(await db.auth.signUp({email,password,options:{emailRedirectTo:site}}));if(!result.session)note('auth-status','Если регистрация доступна, на почту придёт письмо для подтверждения.');}
+  else if(mode==='login'){const result=check(await db.auth.signInWithPassword({email,password}));await syncAuth(result.session,'SIGNED_IN');note('auth-status','Вход выполнен.');}
+  else if(mode==='reset'){check(await db.auth.resetPasswordForEmail(email,{redirectTo:site}));note('auth-status','Если адрес зарегистрирован, на него придёт письмо для восстановления.');}
+  else if(mode==='recover'){check(await db.auth.updateUser({password}));recovering=false;const result=check(await db.auth.getSession());await syncAuth(result.session,'SIGNED_IN');profileView();note('auth-status','Пароль сохранён.');}
+ }catch(err){fail('auth-status',err);}finally{submit.disabled=false;$('password').value='';}
+};
+$('profile-form').onsubmit=async e=>{
+ e.preventDefault(); const submit=e.submitter; if(submit)submit.disabled=true;
+ try {if(!user||recovering)throw Error('Сначала войдите.');const display_name=$('display-name').value.trim();if(!display_name)throw Error('Введите имя.');
+ const q=profile?db.from('profiles').update({display_name}).eq('id',user.id):db.from('profiles').insert({id:user.id,display_name});check(await q);profile={id:user.id,display_name};accountUI();note('auth-status','Имя сохранено.');}
+ catch(err){fail('auth-status',err);}finally{if(submit)submit.disabled=false;}
+};
+$('logout').onclick=async()=>{try{check(await db.auth.signOut());recovering=false;user=null;profile=null;accountUI();$('account-panel').hidden=true; if(currentPost)await loadComments();}catch(e){showPanel();fail('auth-status',e);}};
+function route(){
+ const raw=location.hash.slice(1);const [page,...parts]=raw.split('/');const chosen=pages.some(p=>p.id===page)?page:'home';
+ pages.forEach(p=>p.hidden=p.id!==chosen);buttons.forEach(b=>{const active=b.dataset.page===chosen;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ if(chosen==='blog'){let slug='';try{slug=decodeURIComponent(parts.join('/'));}catch{}loadBlog(slug);}else{blogVersion++;commentVersion++;currentPost=null;}
+}
+buttons.forEach(b=>b.onclick=()=>{location.hash=b.dataset.page;});window.addEventListener('hashchange',route);
+$('back-posts').onclick=()=>location.hash='blog';
+async function loadBlog(slug){
+ const version=++blogVersion;commentVersion++;currentPost=null;reply(null);$('post-view').hidden=true;$('post-list').hidden=true;note('blog-status','Загрузка…');
+ try{if(!db)throw Error('Подключение к Supabase недоступно.');
+ if(slug){const data=check(await db.from('posts').select('id,slug,title,content,created_at').eq('published',true).eq('slug',slug).maybeSingle());if(version!==blogVersion)return;if(!data){note('blog-status','Запись не найдена.');return;}
+ currentPost=data;$('post-title').textContent=data.title;$('post-date').textContent=date(data.created_at);$('post-content').textContent=data.content;$('post-view').hidden=false;note('blog-status');commentForm();await loadComments();}
+ else{const data=check(await db.from('posts').select('slug,title,created_at').eq('published',true).order('created_at',{ascending:false}).limit(100));if(version!==blogVersion)return;const list=$('post-list');list.replaceChildren();list.hidden=false;note('blog-status',data.length?'':'Пока нет опубликованных записей.');for(const p of data){const row=make('div',undefined,'post'),title=make('h3'),a=make('a',p.title);a.href='#blog/'+encodeURIComponent(p.slug);title.append(a);row.append(title,make('span',date(p.created_at),'date'));list.append(row);}}
+ }catch(e){if(version===blogVersion)fail('blog-status',e);}
+}
+function commentForm(){const ready=Boolean(user&&profile&&!recovering);$('comment-form').hidden=!ready;$('comment-hint').textContent=ready?'':user?'Для комментария сохраните публичное имя в профиле.':'Войдите или зарегистрируйтесь, чтобы оставить комментарий.';}
+function reply(c){replyTo=c?.id||null;$('reply-label').hidden=!c;$('cancel-reply').hidden=!c;$('reply-label').textContent=c?'Ответ: '+c.name:'';if(c)$('comment-text').focus();}
+$('cancel-reply').onclick=()=>reply(null);
+async function loadComments(){
+ if(!currentPost)return;const postId=currentPost.id,version=++commentVersion;note('comment-status','Загрузка комментариев…');
+ try{const rows=check(await db.from('comments').select('id,author_id,parent_id,body,created_at').eq('post_id',postId).order('created_at').limit(500));if(version!==commentVersion)return;
+ const ids=[...new Set(rows.map(r=>r.author_id).filter(Boolean))];const profiles=ids.length?check(await db.from('profiles').select('id,display_name').in('id',ids)):[];if(version!==commentVersion)return;
+ const names=new Map(profiles.map(p=>[p.id,p.display_name]));const byId=new Map(rows.map(r=>[r.id,r]));const list=$('comment-list');list.replaceChildren();
+ for(const c of rows){const name=names.get(c.author_id)||'Удалённый профиль';const item=make('div',undefined,'comment');item.append(make('strong',name),make('div',date(c.created_at),'date'));
+ if(c.parent_id){const parent=byId.get(c.parent_id);item.append(make('div','В ответ: '+(names.get(parent?.author_id)||'комментарий'),'date'));}
+ item.append(make('p',c.body,'comment-body'));const actions=make('div',undefined,'comment-actions');
+ if(user&&profile&&!recovering){const b=make('button','Ответить');b.onclick=()=>reply({...c,name});actions.append(b);}
+ if(user&&c.author_id===user.id&&!recovering){const edit=make('button','Редактировать');edit.onclick=async()=>{const text=prompt('Комментарий',c.body);if(text===null||!text.trim()||text.length>5000)return;try{check(await db.from('comments').update({body:text.trim()}).eq('id',c.id));await loadComments();}catch(e){fail('comment-status',e);}};const del=make('button','Удалить');del.onclick=async()=>{if(!confirm('Удалить комментарий?'))return;try{check(await db.from('comments').delete().eq('id',c.id));await loadComments();}catch(e){fail('comment-status',e);}};actions.append(edit,del);}
+ item.append(actions);list.append(item);}
+ note('comment-status',rows.length?'':'Пока нет комментариев.');commentForm();
+ }catch(e){if(version===commentVersion)fail('comment-status',e);}
+}
+$('comment-form').onsubmit=async e=>{e.preventDefault();const submit=e.submitter;if(submit)submit.disabled=true;try{if(!currentPost||!user||!profile||recovering)throw Error('Сначала войдите и заполните профиль.');const body=$('comment-text').value.trim();if(!body)throw Error('Введите текст.');check(await db.from('comments').insert({post_id:currentPost.id,parent_id:replyTo,body}));$('comment-text').value='';reply(null);await loadComments();}catch(e){fail('comment-status',e);}finally{if(submit)submit.disabled=false;}};
+try{
+ db=window.supabase.createClient('https://nzohrqvisgztstddhata.supabase.co','sb_publishable_CBSALsK4noWhUafp6RGUzw_Cx8uJWgq');
+ db.auth.onAuthStateChange((event,session)=>{setTimeout(async()=>{await syncAuth(session,event);if(currentPost)await loadComments();},0);});
+ if(recoveryLink)showMode('recover');
+}catch(e){showPanel();fail('auth-status',Error('Библиотека Supabase не загрузилась. Проверьте интернет и обновите страницу.'));}
+route();
 </script>
 </body>
 </html>
