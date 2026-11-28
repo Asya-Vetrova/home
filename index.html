@@ -74,6 +74,33 @@ main>section{background:rgba(255,255,255,.89);padding:24px 30px;}
 .post h3{font-family:Georgia,serif;}.post h3 a{text-decoration:none;}.post h3 a:hover{text-decoration:underline;}
 @media(max-width:600px){:root{--menu-top:clamp(65px,12vw,90px)}nav button,.auth-water button{width:59%;min-height:40px;font-size:12px;letter-spacing:0}nav button:nth-child(1){font-size:11px;letter-spacing:.8px}main>section{padding:12px}#account-label{max-width:60%}.auth-water button{font-size:11px}}
 
+
+/* --- visual refinement override --- */
+.mountains{filter:hue-rotate(88deg) saturate(1.12) brightness(1.03)}
+.waterfall{padding-top:clamp(235px,26vw,355px);padding-left:24px;padding-right:24px;padding-bottom:22px;width:182px}
+nav{gap:26px;align-items:flex-start}
+nav button,.auth-water button{display:block;width:112px;font-size:15px;line-height:1.25;text-align:left;color:#294c93;transform:none!important}
+.auth-water{margin-top:26px;gap:18px;align-items:flex-start}
+#account-label{text-align:left;color:#6a7ea8;text-shadow:none;max-width:112px}
+nav button:hover,nav button.active,.auth-water button:hover{color:#7f5b9d;transform:none!important}
+main{padding-top:var(--content-top);padding-right:220px}
+main>section:not(#home){background:rgba(255,255,255,.24);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#blog{max-width:760px;margin:0 auto}
+.forum-head{justify-content:center;text-align:center;border-bottom:0}
+.forum-head h2{width:100%;margin:0 0 10px;text-align:center}
+#new-post{margin:0 auto 8px}
+.traveller{right:0;bottom:6px;width:clamp(96px,11vw,152px);max-height:320px}
+@media(max-width:600px){
+  .waterfall{padding-top:150px;padding-left:12px;padding-right:12px;width:132px}
+  nav{gap:18px}
+  nav button,.auth-water button{width:96px;font-size:13px}
+  .auth-water{gap:12px;margin-top:18px}
+  main{padding-right:110px}
+  main>section:not(#home){background:rgba(255,255,255,.18)}
+  #blog{max-width:none}
+  .traveller{width:92px;max-height:210px}
+}
+
 </style>
 </head>
 <body>
